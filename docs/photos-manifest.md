@@ -76,7 +76,7 @@ Upload images first and `manifest.json` last, so the site never points at files 
 
 ## Captions
 
-Captions are written in Obsidian, in `src/posts/photo-captions.md` (`publish: false`): a table of ID, thumbnail and caption (`<br>` for a new line). `npm run photo-captions` keeps one row per photo in the bucket's manifest (newest first, with its thumbnail), drops rows for unpublished photos and always keeps written captions. The site reads the table at build time (`src/lib/photoCaptions.js`), so caption changes go live on the next deploy. A caption in the note wins over one in the manifest.
+Captions are written in Pothos (press C in the photo view) and published in the manifest as a plain string; newlines start a new line. They go live on publish, with no deploy.
 
 
 ## Infra setup (not done yet)

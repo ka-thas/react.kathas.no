@@ -9,8 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "update-books": "node scripts/update-books.mjs",
-    "sticker": "node scripts/add-sticker.mjs",
-    "photo-captions": "node scripts/photo-captions.mjs"
+    "sticker": "node scripts/add-sticker.mjs"
   },
   "dependencies": {
     "@mdx-js/rollup": "^3.1.1",

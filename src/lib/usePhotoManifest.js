@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { applyCaptions, groupByTrip, parseManifest } from "./photos";
-import { noteCaptions } from "./photoCaptions";
+import { groupByTrip, parseManifest } from "./photos";
 
 // Where Pothos publishes: the R2 bucket's public URL (set in Vercel and .env.local).
 // In dev the bucket goes through the dev server's /photos-bucket proxy (vite.config.js),
@@ -35,7 +34,7 @@ export function usePhotoManifest() {
         return res.json();
       })
       .then((raw) => {
-        const manifest = applyCaptions(parseManifest(raw), noteCaptions);
+        const manifest = parseManifest(raw);
         setState({ status: "ready", groups: groupByTrip(manifest), updated: manifest.updated });
       })
       .catch((error) => {
