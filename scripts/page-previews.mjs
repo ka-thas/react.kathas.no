@@ -142,6 +142,12 @@ export async function writePagePreviews(dist) {
       html = setMeta(html, "property", "og:image:height", height);
     }
 
+    // Lets feed readers find the page's RSS feed from its address.
+    if (page.feed) {
+      const link = `<link rel="alternate" type="application/rss+xml" title="${esc(tabTitle(page.title))}" href="${page.feed}">`;
+      html = html.replace("</head>", `  ${link}\n  </head>`);
+    }
+
     const out = join(dist, `${page.path.slice(1)}.html`);
     mkdirSync(dirname(out), { recursive: true });
     writeFileSync(out, html);

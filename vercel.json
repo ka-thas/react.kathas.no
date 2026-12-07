@@ -10,6 +10,7 @@
     { "source": "/(.*)", "has": [{ "type": "host", "value": "vipps.kathas.no" }], "destination": "https://qr.vipps.no/28/2/01/031/4746663530?v=1", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/photos/feed.xml", "destination": "/api/photos-feed" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

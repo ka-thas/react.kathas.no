@@ -73,6 +73,7 @@ Upload images first and `manifest.json` last, so the site never points at files 
 - Photos are shown newest first (by `takenAt`) within each trip, and the trip with the newest photo comes first.
 - Bad trips or photos (missing fields, bad dates, duplicate ids) are skipped with a console warning. The page only shows an error if the manifest can't be fetched or isn't an object with a `photos` array.
 - Captions show inside the photo like a subtitle.
+- RSS: `api/photos-feed.js` serves the manifest as a feed at `/photos/feed.xml`, one item per day photos were taken (the newest 20 days). It reads `VITE_PHOTOS_BASE_URL` at runtime too.
 
 ## Captions
 

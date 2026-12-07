@@ -81,9 +81,10 @@ function PhotosPage() {
         {status === "ready" && groups.length > 0 && (
           <>
             <Layout groups={groups} base={base} onOpen={setOpenId} />
-            {updated && (
-              <p className="mt-12 text-sm text-ink/45">Last updated {formatLocalDay(updated)}</p>
-            )}
+            <p className="mt-12 text-sm text-ink/45">
+              {updated && `Last updated ${formatLocalDay(updated)} · `}
+              <a href={pages.photos.feed} className="underline hover:text-accent-green">RSS feed</a>
+            </p>
           </>
         )}
       </main>

@@ -16,6 +16,7 @@ export const pages = {
     path: "/photos",
     title: "Photosynthesis",
     description: "Moments from my life in Japan. Captured with Kodak Charmera.",
+    feed: "/photos/feed.xml", // api/photos-feed.js
   },
   thesis: {
     path: "/thesis",
