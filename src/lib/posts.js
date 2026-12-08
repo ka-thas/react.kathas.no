@@ -8,9 +8,11 @@ function slugFromPath(path) {
 
 // `publish: false` in a note's frontmatter keeps it off the blog (list, page and search).
 export const isPublished = (mod) => mod.frontmatter?.publish !== false;
+// `unlisted: true` keeps it out of the lists and search, but the page works for anyone with the link.
+const isListed = (mod) => isPublished(mod) && mod.frontmatter?.unlisted !== true;
 
 export const posts = Object.entries(postModules)
-  .filter(([, mod]) => isPublished(mod))
+  .filter(([, mod]) => isListed(mod))
   .map(([path, mod]) => ({
     slug: mod.frontmatter?.slug ?? slugFromPath(path),
     title: mod.frontmatter?.title ?? slugFromPath(path),
