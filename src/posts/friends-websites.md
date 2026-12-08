@@ -1,11 +1,11 @@
 ---
 title: Friends' websites
 date: 2026-12-08
-description: Sites that inspired mine, and sites mine inspired.
-unlisted: true
+description: Other sites to take inspiration from
+unlisted: false
 ---
 
-A mix of friends' websites: some inspired mine, and some I've inspired.
+Here's mix of friends' websites: some inspired mine, and some I've inspired myself. Something about having a very personalized spot on the internet feels right to me. And it's not the same as having a profile on an established platform like Instagram. These are fully customized to the bone. 
 
 - [![mihle.no](attachments/friends/mihle.webp) mihle.no](https://mihle.no)
 - [![markusevanger.no](attachments/friends/markusevanger.webp) markusevanger.no](https://markusevanger.no)
@@ -19,4 +19,4 @@ A mix of friends' websites: some inspired mine, and some I've inspired.
 - [![trygvejorgensen.no](attachments/friends/trygvejorgensen.webp) trygvejorgensen.no](https://trygvejorgensen.no/)
 - [![quiescent.net](attachments/friends/quiescent.webp) quiescent.net](https://quiescent.net)
 
-Made your own? Send me a DM and I'll add you to the list.
+Send me a DM if you've made your own site and I'll add you to the list :))
