@@ -217,8 +217,8 @@ function CVPage() {
 
           <section>
             <SectionTitle>Education</SectionTitle>
-            <Entry title="Master's — Informatics: Robotics and Intelligent Systems" org="Institute of Informatics, UiO" meta="Aug 2025 – Present" />
-            <Entry title="Bachelor's — Informatics: Robotics and Intelligent Systems" org="Institute of Informatics, UiO" meta="Aug 2022 – Jun 2025" />
+            <Entry title="Master's — Informatics: Robotics and Intelligent Systems" org="Department of Informatics, UiO" meta="Aug 2025 – Present" />
+            <Entry title="Bachelor's — Informatics: Robotics and Intelligent Systems" org="Department of Informatics, UiO" meta="Aug 2022 – Jun 2025" />
             <Entry title="Exchange Semester" org="Korea University, Seoul" meta="Sep – Dec 2024" />
             <Entry title="Upper Secondary School" org="Rosenvilde VGS" sub="Art, Design & Architecture · Advanced IT and Mathematics" meta="Aug 2019 – Jun 2022" />
           </section>
