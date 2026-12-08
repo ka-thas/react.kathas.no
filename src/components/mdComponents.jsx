@@ -20,9 +20,20 @@ export const md = {
       ? <Link to={href} className={cls} {...p} />
       : <a href={href} className={cls} {...p} />;
   },
-  ul: (p) => <ul className="list-disc pl-6 mb-4" {...p} />,
+  // A list of image links (e.g. friends' websites) becomes a grid of cards.
+  ul: (p) => (
+    <ul
+      className="list-disc pl-6 mb-4 has-[img]:list-none has-[img]:pl-0 has-[img]:grid has-[img]:grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] has-[img]:gap-4"
+      {...p}
+    />
+  ),
   ol: (p) => <ol className="list-decimal pl-6 mb-4" {...p} />,
-  li: (p) => <li className="my-1 leading-[1.65]" {...p} />,
+  li: (p) => (
+    <li
+      className="my-1 leading-[1.65] has-[img]:my-0 has-[img]:p-2 has-[img]:rounded-xl has-[img]:border has-[img]:border-ink/10 has-[img]:bg-[rgba(150,200,150,0.1)] has-[img]:text-sm [&_img]:block [&_img]:w-full [&_img]:aspect-[40/21] [&_img]:object-cover [&_img]:object-top [&_img]:my-0 [&_img]:mb-2 [&_img]:rounded-lg"
+      {...p}
+    />
+  ),
   strong: (p) => <strong className="font-bold text-ink" {...p} />,
   em: (p) => <em className="italic" {...p} />,
   hr: () => <hr className="border-0 border-t border-ink/15 my-10" />,
