@@ -20,17 +20,17 @@ export const md = {
       ? <Link to={href} className={cls} {...p} />
       : <a href={href} className={cls} {...p} />;
   },
-  // A list of image links (e.g. friends' websites) becomes a grid of cards.
+  // A list of image links (e.g. friends' websites) becomes a gallery, wider than the text.
   ul: (p) => (
     <ul
-      className="list-disc pl-6 mb-4 has-[img]:list-none has-[img]:pl-0 has-[img]:grid has-[img]:grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] has-[img]:gap-4"
+      className="list-disc pl-6 mb-4 has-[img]:list-none has-[img]:pl-0 has-[img]:grid has-[img]:grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] has-[img]:gap-x-5 has-[img]:gap-y-6 has-[img]:my-8 has-[img]:w-[min(1000px,100vw-2rem)] has-[img]:relative has-[img]:left-1/2 has-[img]:-translate-x-1/2"
       {...p}
     />
   ),
   ol: (p) => <ol className="list-decimal pl-6 mb-4" {...p} />,
   li: (p) => (
     <li
-      className="my-1 leading-[1.65] has-[img]:my-0 has-[img]:p-2 has-[img]:rounded-xl has-[img]:border has-[img]:border-ink/10 has-[img]:bg-[rgba(150,200,150,0.1)] has-[img]:text-sm [&_img]:block [&_img]:w-full [&_img]:aspect-[40/21] [&_img]:object-cover [&_img]:object-top [&_img]:my-0 [&_img]:mb-2 [&_img]:rounded-lg"
+      className="my-1 leading-[1.65] has-[img]:my-0 has-[img]:text-sm has-[img]:text-center [&_a]:no-underline [&_img]:block [&_img]:w-full [&_img]:aspect-[40/21] [&_img]:object-cover [&_img]:object-top [&_img]:my-0 [&_img]:mb-2 [&_img]:rounded-xl [&_img]:shadow-[0_4px_16px_rgba(0,0,0,0.12)] [&_img]:transition-transform [&_img]:duration-200 hover:[&_img]:scale-[1.03]"
       {...p}
     />
   ),
