@@ -118,19 +118,27 @@ function CVPage() {
           </h1>
           <p className="text-[1.1rem] font-normal text-ink/65 mt-[0.4rem]">Studying AI and robotics at UiO</p>
         </div>
-        <a
-          className="inline-flex items-center gap-2 py-2 px-5 rounded-lg font-semibold text-[0.95rem] no-underline bg-accent-green/15 text-accent-green border border-accent-green/35 hover:opacity-80 transition-opacity"
-          href="/cv_Ka_Thas_english.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          Download PDF
-        </a>
+        <div className="flex gap-2 flex-wrap">
+          {[
+            { href: "/cv_Ka_Thas_english.pdf", label: "PDF (English)" },
+            { href: "/cv_Ka_Thas.pdf", label: "PDF (Norsk)" },
+          ].map(({ href, label }) => (
+            <a
+              key={href}
+              className="inline-flex items-center gap-2 py-2 px-5 rounded-lg font-semibold text-[0.95rem] no-underline bg-accent-green/15 text-accent-green border border-accent-green/35 hover:opacity-80 transition-opacity"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              {label}
+            </a>
+          ))}
+        </div>
       </div>
 
       {/* About blurb */}
