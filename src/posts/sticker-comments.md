@@ -44,3 +44,22 @@ One line of context or an inside joke per sticker, shown in a bubble when someon
 | ![[tiger-painting.webp\|80]]       |                                      |
 | ![[tokyo-tower.webp\|80]]          | 高いなタワア                               |
 | ![[traffic-cone.webp\|80]]         |                                      |
+| ![[kodak-camera-keychain.webp\|80]] |  |
+| ![[famima-coffee-cup.webp\|80]] |  |
+| ![[grey-sweater-shrug.webp\|80]] |  |
+| ![[arms-up-cheering.webp\|80]] |  |
+| ![[hands-up-dance.webp\|80]] |  |
+| ![[drinking-from-pot.webp\|80]] |  |
+| ![[surprised-with-can.webp\|80]] |  |
+| ![[plumber-costumes.webp\|80]] |  |
+| ![[blue-dresses-laughing.webp\|80]] |  |
+| ![[finger-up-red-tee.webp\|80]] |  |
+| ![[peace-sign-pose.webp\|80]] |  |
+| ![[stop-hand.webp\|80]] |  |
+| ![[finger-guns.webp\|80]] |  |
+| ![[venus-statue.webp\|80]] |  |
+| ![[hand-reaching.webp\|80]] |  |
+| ![[one-finger-up.webp\|80]] |  |
+| ![[thousand-yard-stare.webp\|80]] |  |
+| ![[omgitt-av-idioter-book.webp\|80]] |  |
+| ![[denim-romper.webp\|80]] |  |
