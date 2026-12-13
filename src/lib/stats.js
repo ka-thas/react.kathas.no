@@ -43,11 +43,15 @@ export function useCounts(kind) {
   return counts;
 }
 
-/** Green glow for a count, growing with its share of the largest count. */
+/**
+ * Faint glow for a count that grows linearly with its share of the largest
+ * count, and warms from green toward yellow like a heatmap.
+ */
 export function glow(count, max) {
   if (!count || !max) return undefined;
-  const t = Math.sqrt(count / max);
-  return `0 0 ${6 + 44 * t}px ${2 + 16 * t}px rgba(16, 185, 129, ${0.35 + 0.5 * t})`;
+  const t = count / max;
+  const hue = 155 - 105 * t; // 155 green -> 50 yellow
+  return `0 0 ${3 + 11 * t}px ${1 + 3 * t}px hsla(${hue}, 85%, 48%, ${0.4 + 0.5 * t})`;
 }
 
 // { counts, max } for the photo frames on /photos, so the layouts don't need a new prop.
