@@ -31,6 +31,19 @@
     <meta property="og:image:alt" content="Ka Thas, hand-lettered with a seedling" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://kathas.no/og-image.gif" />
+    <!-- A tab restored from cache can ask for JS/CSS from an older deploy that no longer
+         exists, leaving a blank page. If a /assets/ file fails, reload once (max every 10 s). -->
+    <script>
+      addEventListener("error", (e) => {
+        const src = e.target && (e.target.src || e.target.href);
+        if (!src || !src.includes("/assets/")) return;
+        try {
+          if (Date.now() - Number(sessionStorage.getItem("reloaded-at") || 0) < 10000) return;
+          sessionStorage.setItem("reloaded-at", String(Date.now()));
+        } catch {}
+        location.reload();
+      }, true);
+    </script>
   </head>
   <body>
     <div id="root"></div>
