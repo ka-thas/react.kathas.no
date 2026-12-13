@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import SearchDialog from "./SearchDialog.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
+import { devView } from "../lib/stats";
 
 // Dark theme is off for now (the front-page sketch doesn't suit it yet).
 // To turn it on, set this and DARK_THEME in index.html to true.
@@ -54,17 +55,29 @@ function Navbar() {
   return (
     <header>
       <div className="flex items-center justify-between h-14 max-w-[1100px] mx-auto px-5">
-        <Link
-          to="/"
-          className="text-xl no-underline"
-          onClick={() => setOpen(false)}
-        >
-          <img
-            src="/assets/icons/seedling.svg"
-            alt="Ka Thas"
-            className="h-8 w-8"
-          />
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/"
+            className="text-xl no-underline"
+            onClick={() => setOpen(false)}
+          >
+            <img
+              src="/assets/icons/seedling.svg"
+              alt="Ka Thas"
+              className="h-8 w-8"
+            />
+          </Link>
+          {/* Shown in the dev view (lib/stats.js); a click leaves it. */}
+          {devView && (
+            <a
+              href="?dev=off"
+              title="Dev view is on. Click to turn it off."
+              className="rounded-full bg-accent-green/15 border border-accent-green/40 px-2.5 py-0.5 text-xs font-bold text-accent-green no-underline hover:bg-accent-green/25"
+            >
+              Dev
+            </a>
+          )}
+        </div>
 
         <nav className="flex items-center gap-1 max-[600px]:hidden">
           <button

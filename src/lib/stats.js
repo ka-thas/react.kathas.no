@@ -43,11 +43,11 @@ export function useCounts(kind) {
   return counts;
 }
 
-/** Red glow for a count, growing with its share of the largest count. */
+/** Green glow for a count, growing with its share of the largest count. */
 export function glow(count, max) {
   if (!count || !max) return undefined;
   const t = Math.sqrt(count / max);
-  return `0 0 ${6 + 44 * t}px ${2 + 16 * t}px rgba(220, 38, 38, ${0.35 + 0.5 * t})`;
+  return `0 0 ${6 + 44 * t}px ${2 + 16 * t}px rgba(16, 185, 129, ${0.35 + 0.5 * t})`;
 }
 
 // { counts, max } for the photo frames on /photos, so the layouts don't need a new prop.

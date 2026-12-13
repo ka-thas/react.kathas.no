@@ -19,7 +19,7 @@ function PostCard({ slug, title, date, description, views }) {
       {(date || devView) && (
         <p className="text-[0.8rem] opacity-45 mt-1 mb-2 leading-none">
           {formatDate(date)}
-          {devView && <span className="font-bold text-red-600">{date && " · "}{views ?? 0} views</span>}
+          {devView && <span className="font-bold text-accent-green">{date && " · "}{views ?? 0} views</span>}
         </p>
       )}
       {description && (
