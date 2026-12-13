@@ -80,16 +80,16 @@ Upload images first and `manifest.json` last, so the site never points at files 
 Captions are written in Pothos (press C in the photo view) and published in the manifest as a plain string; newlines start a new line. They go live on publish, with no deploy.
 
 
-## Infra setup (not done yet)
+## Infra setup
 
 ### 1. Public access
 
 Give the bucket a public URL in the Cloudflare dashboard (R2 > bucket > Settings):
 
-- **Custom domain** (recommended), for example `photos.kathas.no`. Needs the kathas.no zone on Cloudflare DNS. Gets Cloudflare's CDN cache.
+- **Custom domain** (recommended): `img.kathas.no`. Needs the kathas.no zone on Cloudflare DNS. Gets Cloudflare's CDN cache.
 - **r2.dev subdomain**: quick for testing, but rate limited and not meant for production.
 
-Current choice: **r2.dev**. kathas.no DNS lives at Domeneshop (hyp.net), not Cloudflare, so a custom domain would mean moving DNS (MX for email, Vercel, the `projects` GitHub Pages record) first. Switching later only means changing `VITE_PHOTOS_BASE_URL`, since manifest paths are relative.
+Current choice: **`https://img.kathas.no`** on bucket `kathas-photos` (since 2026-12-13, when kathas.no DNS moved from Domeneshop to Cloudflare). The domain is registered at Domeneshop, but DNS is managed in Cloudflare: every record there is DNS only (Vercel, iCloud mail, GitHub Pages). Changing the bucket URL only means changing `VITE_PHOTOS_BASE_URL`, since manifest paths are relative.
 
 ### 2. CORS
 
@@ -119,7 +119,7 @@ Set it as object metadata when Pothos uploads (`CacheControl` on the S3 `PutObje
 
 ### 4. Env variable
 
-Set `VITE_PHOTOS_BASE_URL` to the bucket's public URL, without a trailing slash (for example `https://photos.kathas.no`):
+Set `VITE_PHOTOS_BASE_URL` to the bucket's public URL, without a trailing slash (`https://img.kathas.no`):
 
 - In Vercel: Project > Settings > Environment Variables, then redeploy (Vite bakes it in at build time).
 - Locally, in `.env.local` (gitignored), if you want dev to use the real bucket. The dev server proxies it at `/photos-bucket`, so any localhost port works without changing CORS.
