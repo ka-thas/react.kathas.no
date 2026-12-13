@@ -108,7 +108,7 @@ function StickerWall() {
             data-sticker={s.name}
             data-comment={s.comment ? "" : undefined}
             title={s.comment ? undefined : s.label}
-            className={`relative block transition-transform duration-200 hover:scale-110 hover:z-10 ${isOpen ? "z-20 scale-110" : ""}`}
+            className={`relative block transition-transform duration-200 ${s.comment ? "hover:scale-110 hover:z-10" : ""} ${isOpen ? "z-20 scale-110" : ""}`}
             style={{ translate: `0 ${s.shift}px` }}
           >
             {s.comment ? (
