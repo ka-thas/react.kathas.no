@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal portfolio site for Ka Thas, served at kathas.no. React 19 + Vite SPA, styled with Tailwind CSS v4, deployed on Vercel (a push to `main` deploys to production) with two serverless API routes: `api/visit.ts` (visitor counter) and `api/photos-feed.js` (photo RSS feed).
+Personal portfolio site for Ka Thas, served at kathas.no. React 19 + Vite SPA, styled with Tailwind CSS v4, deployed on Vercel (a push to `main` deploys to production) with three serverless API routes: `api/visit.ts` (visitor counter), `api/stats.ts` (photo clicks and post views) and `api/photos-feed.js` (photo RSS feed).
 
 ## Commands
 
@@ -46,6 +46,8 @@ To exercise the `api/` functions locally you need the Vercel dev server (`vercel
 - **Photo gallery** (`/photos`) is fed at runtime by a `manifest.json` that Pothos publishes to a Cloudflare R2 bucket (`VITE_PHOTOS_BASE_URL`; dev falls back to `public/sample-photos/`; with the env var set, Vite's dev server proxies `/photos-bucket/*` to the bucket to avoid CORS, see `vite.config.js`). Captions are written in Pothos and come in the manifest. **RSS:** `api/photos-feed.js` builds `/photos/feed.xml` (rewrite in `vercel.json`) from the manifest on request, one item per day, cached 10 minutes on the CDN. Contract and infra setup: `docs/photos-manifest.md`. Data logic (`src/lib/photos.js`, `usePhotoManifest.js`) is kept apart from the layout: swap the `layouts` map in `PhotosPage.jsx` (each layout gets `{ groups, base, onOpen }`).
 
 - **Visitor counter** is the other backend: `api/visit.ts` is a Vercel serverless function backed by Upstash Redis (`@upstash/redis`), incrementing the `visitor-count` key. It reads `KV_REST_API_*` env vars (Vercel KV integration) and falls back to `UPSTASH_REDIS_REST_*`. `src/components/VisitorButton.jsx` GETs the count on mount and POSTs (optimistically) on click.
+
+- **Photo clicks and post views**: `api/stats.ts` (same Redis) counts photo opens on `/photos` (hash `photo-clicks`) and blog post opens (hash `post-views`). A visitor (hashed IP) counts once per item per 10 minutes, at most 100 counts an hour. Client side is `src/lib/stats.js` (`track`, `useCounts`). **Dev view:** open any page with `?dev` (saved in localStorage, `?dev=off` to leave) to see click counts and a red glow on photos and view counts on `/blog`; your own clicks aren't counted while it is on, nor in `npm run dev`.
 
 - **Image assets**: source images live in `src/assets/images/` (mostly `.webp`; convert with `cwebp -q 50 input.png -o output.webp`); project previews live in the vault instead. Several image manifest files (`portraitImages.js`, `stickerImages.js`, `captchaImages.js`) collect static imports into exported objects.
 

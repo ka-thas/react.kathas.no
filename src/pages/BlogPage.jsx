@@ -6,8 +6,10 @@ import InlineCode from "../components/InlineCode.jsx";
 import { posts } from "../lib/posts";
 import PageTitle from "../components/PageTitle.jsx";
 import { pages } from "../lib/pages";
+import { useCounts } from "../lib/stats";
 
 function BlogPage() {
+  const views = useCounts("post"); // dev view only, see lib/stats.js
   return (
     <>
       <main className="max-w-[780px] mx-auto px-4 w-full gap-4">
@@ -37,7 +39,7 @@ function BlogPage() {
           <>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
               {posts.map((post) => (
-                <PostCard key={post.slug} {...post} />
+                <PostCard key={post.slug} {...post} views={views[post.slug]} />
               ))}
             </div>
           </>

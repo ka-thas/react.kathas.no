@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { isNew, formatDate } from "../lib/posts";
+import { devView } from "../lib/stats";
 
-function PostCard({ slug, title, date, description }) {
+function PostCard({ slug, title, date, description, views }) {
   return (
     <Link
       to={`/blog/${slug}`}
@@ -15,8 +16,11 @@ function PostCard({ slug, title, date, description }) {
           </span>
         )}
       </h2>
-      {date && (
-        <p className="text-[0.8rem] opacity-45 mt-1 mb-2 leading-none">{formatDate(date)}</p>
+      {(date || devView) && (
+        <p className="text-[0.8rem] opacity-45 mt-1 mb-2 leading-none">
+          {formatDate(date)}
+          {devView && <span className="font-bold text-red-600">{date && " · "}{views ?? 0} views</span>}
+        </p>
       )}
       {description && (
         <p className="text-[0.93rem] opacity-75 m-0 leading-snug">{description}</p>

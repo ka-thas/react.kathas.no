@@ -9,6 +9,7 @@ import { usePhotoManifest } from "../lib/usePhotoManifest";
 import { formatLocalDay } from "../lib/photos";
 import PageTitle from "../components/PageTitle.jsx";
 import { pages } from "../lib/pages";
+import { PhotoCounts, devView, track, useCounts } from "../lib/stats";
 
 // Swap the gallery layout here. Each one takes { groups, base, onOpen(photoId) }.
 const layouts = { masonry: MasonryLayout, bento: BentoLayout };
@@ -37,6 +38,16 @@ function PhotosPage() {
   );
   const openIndex = items.findIndex((item) => item.photo.id === openId);
 
+  const counts = useCounts("photo");
+  const stats = useMemo(
+    () => (devView ? { counts, max: Math.max(0, ...Object.values(counts)) } : null),
+    [counts],
+  );
+
+  const open = useCallback((id) => {
+    track("photo", id);
+    setOpenId(id);
+  }, []);
   const close = useCallback(() => setOpenId(null), []);
   const step = useCallback(
     (delta) =>
@@ -80,7 +91,9 @@ function PhotosPage() {
 
         {status === "ready" && groups.length > 0 && (
           <>
-            <Layout groups={groups} base={base} onOpen={setOpenId} />
+            <PhotoCounts.Provider value={stats}>
+              <Layout groups={groups} base={base} onOpen={open} />
+            </PhotoCounts.Provider>
             <p className="mt-12 text-sm text-ink/45">
               {updated && `Last updated ${formatLocalDay(updated)} · `}
               <a href={pages.photos.feed} className="underline hover:text-accent-green">RSS feed</a>

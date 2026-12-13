@@ -1,9 +1,11 @@
+import { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import "../styles/global.css";
 import Footer from "../components/Footer.jsx";
 import { md } from "../components/mdComponents.jsx";
 import { isPublished } from "../lib/posts";
 import PageTitle from "../components/PageTitle.jsx";
+import { track } from "../lib/stats";
 
 // eager: true bundles all posts synchronously — no async loading needed at render time
 // Project notes (posts/projects/) are pages of their own, at /projects/<slug>.
@@ -28,6 +30,11 @@ function formatDate(d) {
 function BlogPostPage() {
   const { slug } = useParams();
   const mod = posts[slug];
+
+  // Counts an open of this post (api/stats.ts); unknown slugs aren't counted.
+  useEffect(() => {
+    if (posts[slug]) track("post", slug);
+  }, [slug]);
 
   if (!mod) {
     return (
