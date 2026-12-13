@@ -6,7 +6,7 @@ const nav = {
   projects: "barn-leker",
   blog: "latte",
   social: "eskil-cone-head",
-  photos: "charmera",
+  photos: "kodak-camera-keychain",
   cv: "tiger-painting",
   home: "club-penguin",
 };
