@@ -10,6 +10,7 @@ import Marquee from "../components/Marquee.jsx";
 import Portrait from "../components/Portrait.jsx";
 import PageTitle from "../components/PageTitle.jsx";
 import { pages } from "../lib/pages";
+import { SocialCounts, useCountsWithMax } from "../lib/stats";
 import {
   snapchatIcon,
   instagramIcon,
@@ -25,6 +26,7 @@ import {
 } from "../assets/socialIcons.jsx";
 
 function SocialPage() {
+  const stats = useCountsWithMax("social");
   return (
     <>
       <Marquee
@@ -45,6 +47,7 @@ function SocialPage() {
           I like Sketching ✏️ Plants 🪴 and Coffee ☕ <br />
           Always happy to chat ~
         </p>
+        <SocialCounts.Provider value={stats}>
         <div className="flex flex-col items-center">
           <LinktreeLink
             href="https://www.instagram.com/ka.thas"
@@ -102,6 +105,7 @@ function SocialPage() {
             text="Goodreads"
           />
         </div>
+        </SocialCounts.Provider>
       </main>
       <Footer />
     </>

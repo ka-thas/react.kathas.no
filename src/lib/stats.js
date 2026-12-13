@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useMemo, useState } from "react";
 
 // Photo clicks and post views, counted in Redis by api/stats.ts.
 // Dev view: open any page with ?dev to see the counts (saved in this browser),
@@ -28,7 +28,7 @@ export function track(kind, id) {
   }).catch(() => {});
 }
 
-/** { id: count } for "photo" or "post", fetched only in the dev view. */
+/** { id: count } for "photo", "post" or "social", fetched only in the dev view. */
 export function useCounts(kind) {
   const [counts, setCounts] = useState({});
   useEffect(() => {
@@ -52,3 +52,15 @@ export function glow(count, max) {
 
 // { counts, max } for the photo frames on /photos, so the layouts don't need a new prop.
 export const PhotoCounts = createContext(null);
+
+// { counts, max } for the links on /social; links outside that page get null and aren't tracked.
+export const SocialCounts = createContext(null);
+
+/** { counts, max, dev } for a Provider value; counts stay {} outside the dev view. */
+export function useCountsWithMax(kind) {
+  const counts = useCounts(kind);
+  return useMemo(
+    () => ({ counts, max: Math.max(0, ...Object.values(counts)), dev: devView }),
+    [counts],
+  );
+}

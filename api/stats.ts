@@ -9,7 +9,7 @@ const redis = new Redis({
 });
 
 // One Redis hash per kind: field = photo id or post slug, value = count.
-const HASHES = { photo: "photo-clicks", post: "post-views" } as const;
+const HASHES = { photo: "photo-clicks", post: "post-views", social: "social-clicks" } as const;
 type Kind = keyof typeof HASHES;
 
 const ID = /^[\w.-]{1,100}$/;
