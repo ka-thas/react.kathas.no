@@ -46,7 +46,7 @@ One line of context or an inside joke per sticker, shown in a bubble when someon
 | ![[traffic-cone.webp\|80]]           |                                      |
 | ![[kodak-camera-keychain.webp\|80]]  | Tiny camera gang                     |
 | ![[famima-coffee-cup.webp\|80]]      |                                      |
-| ![[grey-sweater-shrug.webp\|80]]     | My balls itch                        |
+| ![[grey-sweater-shrug.webp\|80]]     | Left one, right one                  |
 | ![[arms-up-cheering.webp\|80]]       |                                      |
 | ![[hands-up-dance.webp\|80]]         |                                      |
 | ![[drinking-from-pot.webp\|80]]      | Mer pasta igjen?                     |
