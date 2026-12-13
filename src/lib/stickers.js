@@ -34,7 +34,10 @@ function hash(text) {
   return Math.abs(h);
 }
 
-export const stickers = Object.entries(files)
+// Kept in the folder (and in stickerByName) but left off the wall.
+const HIDDEN = new Set(["traffic-cone", "enigma"]);
+
+const allStickers = Object.entries(files)
   .map(([path, src]) => {
     const name = path.split("/").pop().replace(/\.\w+$/, "");
     const h = hash(name);
@@ -50,7 +53,9 @@ export const stickers = Object.entries(files)
   // In table order; stickers without a row go last, A to Z.
   .sort((a, b) => (order[a.name] ?? Infinity) - (order[b.name] ?? Infinity) || a.name.localeCompare(b.name));
 
-export const stickerByName = Object.fromEntries(stickers.map((s) => [s.name, s]));
+export const stickers = allStickers.filter((s) => !HIDDEN.has(s.name));
+
+export const stickerByName = Object.fromEntries(allStickers.map((s) => [s.name, s]));
 
 // A random sticker; pass names to leave out.
 export function randomSticker(exclude = []) {
