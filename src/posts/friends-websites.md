@@ -6,8 +6,9 @@ unlisted: false
 ---
 
 Here's mix of friends' websites: some inspired mine, and some I've inspired myself. Something about having a very personalized spot on the internet feels right to me. And it's not the same as having a profile on an established platform like Instagram. These are fully customized to the bone. 
+Send me a DM if you have your own site and I'll hang it on the fridge here :)
 
-- [![mihle.no](attachments/friends/mihle.webp) mihle.no](https://mihle.no)
+- [![mihle.no](attachments/friends/mihle.webp) mihle.no](https://mihle.no)[]()
 - [![markusevanger.no](attachments/friends/markusevanger.webp) markusevanger.no](https://markusevanger.no)
 - [![maef.no](attachments/friends/maef.webp) maef.no](https://maef.no)
 - [![linn-s-h.github.io](attachments/friends/linn-s-h.webp) linn-s-h.github.io](https://linn-s-h.github.io/)
@@ -18,5 +19,3 @@ Here's mix of friends' websites: some inspired mine, and some I've inspired myse
 - [![eliastrana.no](attachments/friends/eliastrana.webp) eliastrana.no](https://eliastrana.no/)
 - [![trygvejorgensen.no](attachments/friends/trygvejorgensen.webp) trygvejorgensen.no](https://trygvejorgensen.no/)
 - [![quiescent.net](attachments/friends/quiescent.webp) quiescent.net](https://quiescent.net)
-
-Send me a DM if you've made your own site and I'll add you to the list :))

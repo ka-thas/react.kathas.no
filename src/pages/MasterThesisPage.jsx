@@ -18,12 +18,7 @@ function MasterThesisPage() {
         <p className="mb-8 opacity-70 max-w-[520px]">
           {pages.thesis.description}
         </p>
-        <Timeline
-          start={start}
-          end={end}
-          milestones={milestones}
-          className="bg-[rgba(150,200,150,0.12)] border border-white/7 rounded-xl py-5 px-5 mb-4"
-        />
+
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-12">
           {/* {milestones.map((m) => (
             <Countdown key={m.date} date={m.date} label={m.label} />
@@ -31,6 +26,13 @@ function MasterThesisPage() {
           <PostCard slug="/my-masters-thesis" title="My Master's Thesis" date="2026-10-17" description="Writing my thesis in Japan, evolving soft robots with VLMs" />
           <LinktreeLink text="AROB 2027" href="https://isarob.org/symposium/" icon={externalLinkIcon} className="w-full! max-w-none! mb-0!" />
         </div>
+
+        <Timeline
+          start={start}
+          end={end}
+          milestones={milestones}
+          className="bg-[rgba(150,200,150,0.12)] border border-white/7 rounded-xl py-5 px-5 mb-4"
+        />
       </main>
       <Footer />
     </>
