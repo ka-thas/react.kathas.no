@@ -1,6 +1,7 @@
 import MiniSearch from "minisearch";
 import { posts } from "./posts";
 import { projects } from "./projects";
+import { pages } from "./pages";
 import books from "../data/books.json";
 
 
@@ -14,7 +15,19 @@ const text = Object.fromEntries(
 
 
 // Every entry: a unique id, a type label, what to search, and where it goes.
+// Extra words to find the main pages by (their key, e.g. "photos", is always included).
+const pageKeywords = {
+  photos: "pictures gallery camera Japan",
+  social: "contact links instagram github linkedin",
+  cv: "resume experience education",
+  thesis: "master",
+};
+
 const docs = [
+  ...Object.entries(pages).map(([key, p]) => ({
+    id: `page:${key}`, type: "Page", url: p.path,
+    title: p.title, description: p.description, text: `${key} ${pageKeywords[key] ?? ""}`,
+  })),
   ...posts.map((p) => ({
     id: `post:${p.slug}`, type: "Post", url: `/blog/${p.slug}`,
     title: p.title, description: p.description, text: text[p.slug] ?? "",
