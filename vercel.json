@@ -11,6 +11,6 @@
   ],
   "rewrites": [
     { "source": "/photos/feed.xml", "destination": "/api/photos-feed" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/" }
   ]
 }
