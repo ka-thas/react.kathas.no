@@ -1,7 +1,7 @@
 // Pieces for the "Design profile" blog post (src/posts/design-profile.mdx):
-// the site's colors, type and component styles, and an exportable socials QR.
+// the site's colors, type and component styles.
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import KaThasTitle from "./KaThasTitle.jsx";
 import LinktreeLink from "./LinktreeLink";
 import { instagramIcon } from "../assets/socialIcons.jsx";
@@ -37,15 +37,6 @@ const type = [
   { cls: "font-caption", label: "Caption · DM Sans + Noto Sans JP", text: "名古屋の朝、コーヒーと一緒に" },
 ];
 
-const QR_TARGETS = [
-  { label: "qr.kathas.no", url: "https://qr.kathas.no", note: "Short, so the code is simpler. Redirects to /social?src=qr." },
-  { label: "kathas.no/social", url: "https://kathas.no/social", note: "Direct link, no redirect." },
-];
-const QR_COLORS = [
-  { label: "Ink", fg: "#000000" },
-  { label: "Green", fg: "#047857" },
-];
-
 function copy(text) {
   navigator.clipboard?.writeText(text).catch(() => {});
 }
@@ -66,75 +57,6 @@ function Swatch({ color, label }) {
       <span className="font-mono text-xs">{copied ? "copied" : color}</span>
       {label && <span className="text-xs text-ink/50">{label}</span>}
     </button>
-  );
-}
-
-export function SocialsQr() {
-  const [target, setTarget] = useState(QR_TARGETS[0]);
-  const [color, setColor] = useState(QR_COLORS[0]);
-  const [svg, setSvg] = useState("");
-  const opts = { errorCorrectionLevel: "M", margin: 2, color: { dark: color.fg, light: "#ffffff" } };
-
-  useEffect(() => {
-    // Loaded on demand so qrcode stays out of the main bundle.
-    import("qrcode").then((QR) => QR.toString(target.url, { ...opts, type: "svg" })).then(setSvg);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [target, color]);
-
-  const fileBase = `kathas-socials-qr-${color.label.toLowerCase()}`;
-  const download = (href, ext) => {
-    const a = document.createElement("a");
-    a.href = href;
-    a.download = `${fileBase}.${ext}`;
-    a.click();
-  };
-  const downloadSvg = () => {
-    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
-    download(url, "svg");
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-  const downloadPng = () =>
-    import("qrcode").then((QR) => QR.toDataURL(target.url, { ...opts, width: 2048 })).then((d) => download(d, "png"));
-
-  const chip = (active) =>
-    `rounded-full px-3 py-1 text-sm font-semibold cursor-pointer border transition-colors ${
-      active
-        ? "bg-accent-green/15 border-accent-green/40 text-accent-green"
-        : "bg-transparent border-ink/15 text-ink/70 hover:border-accent-green/40"
-    }`;
-  const btn =
-    "inline-flex items-center gap-2 py-2 px-5 rounded-lg font-semibold text-[0.95rem] cursor-pointer bg-accent-green/15 text-accent-green border border-accent-green/40 hover:bg-accent-green/25";
-
-  return (
-    <div className="my-6 text-left flex flex-col sm:flex-row gap-6 items-center sm:items-start">
-      <div className="bg-white rounded-2xl p-4 shadow-[0_8px_24px_rgba(6,10,17,0.15)] flex flex-col items-center gap-2">
-        <div className="w-64 h-64" dangerouslySetInnerHTML={{ __html: svg }} />
-        <span className="text-sm font-semibold" style={{ color: color.fg }}>
-          {target.label}
-        </span>
-      </div>
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap gap-2">
-          {QR_TARGETS.map((t) => (
-            <button key={t.label} className={chip(t === target)} onClick={() => setTarget(t)}>
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <p className="text-sm text-ink/60 max-w-xs m-0">{target.note}</p>
-        <div className="flex flex-wrap gap-2">
-          {QR_COLORS.map((c) => (
-            <button key={c.label} className={chip(c === color)} onClick={() => setColor(c)}>
-              {c.label}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <button className={btn} onClick={downloadPng}>PNG (2048 px)</button>
-          <button className={btn} onClick={downloadSvg}>SVG</button>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -168,7 +90,7 @@ export function Fills() {
           </div>
           <div className="mt-6 flex flex-col gap-2">
             <span className="font-semibold">Gradient text</span>
-            <span className="gradient-text font-bold text-4xl">Ka Thas</span>
+            <span className="gradient-text font-bold text-4xl w-fit">Ka Thas</span>
             <code className="font-mono text-xs text-ink/60">linear-gradient(100deg, #047857, #b45309) · .gradient-text</code>
           </div>
         
