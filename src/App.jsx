@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route, Outlet } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Outlet, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import IndexPage from "./pages/IndexPage.jsx";
 import SocialPage from "./pages/SocialPage.jsx";
@@ -16,7 +16,6 @@ import "./styles/stickers.css";
 
 // Loaded only when visited, so the gallery doesn't slow down the other pages.
 const PhotosPage = lazy(() => import("./pages/PhotosPage.jsx"));
-const DesignPage = lazy(() => import("./pages/DesignPage.jsx"));
 
 function SiteLayout() {
   return (
@@ -44,7 +43,7 @@ function App() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/thesis" element={<MasterThesisPage />} />
-          <Route path="/design" element={<Suspense fallback={null}><DesignPage /></Suspense>} />
+          <Route path="/design" element={<Navigate to="/blog/design-profile" replace />} />
           <Route
             path="/photos"
             element={

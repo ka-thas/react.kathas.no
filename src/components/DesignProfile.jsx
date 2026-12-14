@@ -1,14 +1,9 @@
-// Design profile: the site's colors, type and component styles in one place.
-// Unlinked on purpose: not in the navbar, pages.js or search, and noindex.
-// Also has an exportable QR code for the socials page.
+// Pieces for the "Design profile" blog post (src/posts/design-profile.mdx):
+// the site's colors, type and component styles, and an exportable socials QR.
 
 import React, { useEffect, useState } from "react";
-import QRCode from "qrcode";
-import "../styles/global.css";
-import Footer from "../components/Footer.jsx";
-import PageTitle from "../components/PageTitle.jsx";
-import KaThasTitle from "../components/KaThasTitle.jsx";
-import LinktreeLink from "../components/LinktreeLink";
+import KaThasTitle from "./KaThasTitle.jsx";
+import LinktreeLink from "./LinktreeLink";
 import { instagramIcon } from "../assets/socialIcons.jsx";
 
 // Mirror of the tokens in src/styles/global.css. Keep in step if those change.
@@ -55,15 +50,6 @@ function copy(text) {
   navigator.clipboard?.writeText(text).catch(() => {});
 }
 
-function Section({ title, children }) {
-  return (
-    <section className="w-full max-w-3xl mt-10">
-      <h2 className="font-bold text-3xl mb-4 pb-2 border-b border-ink/10">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
 function Swatch({ color, label }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -83,14 +69,15 @@ function Swatch({ color, label }) {
   );
 }
 
-function QrCard() {
+export function SocialsQr() {
   const [target, setTarget] = useState(QR_TARGETS[0]);
   const [color, setColor] = useState(QR_COLORS[0]);
   const [svg, setSvg] = useState("");
   const opts = { errorCorrectionLevel: "M", margin: 2, color: { dark: color.fg, light: "#ffffff" } };
 
   useEffect(() => {
-    QRCode.toString(target.url, { ...opts, type: "svg" }).then(setSvg);
+    // Loaded on demand so qrcode stays out of the main bundle.
+    import("qrcode").then((QR) => QR.toString(target.url, { ...opts, type: "svg" })).then(setSvg);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target, color]);
 
@@ -107,7 +94,7 @@ function QrCard() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const downloadPng = () =>
-    QRCode.toDataURL(target.url, { ...opts, width: 2048 }).then((d) => download(d, "png"));
+    import("qrcode").then((QR) => QR.toDataURL(target.url, { ...opts, width: 2048 })).then((d) => download(d, "png"));
 
   const chip = (active) =>
     `rounded-full px-3 py-1 text-sm font-semibold cursor-pointer border transition-colors ${
@@ -119,7 +106,7 @@ function QrCard() {
     "inline-flex items-center gap-2 py-2 px-5 rounded-lg font-semibold text-[0.95rem] cursor-pointer bg-accent-green/15 text-accent-green border border-accent-green/40 hover:bg-accent-green/25";
 
   return (
-    <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start">
+    <div className="my-6 text-left flex flex-col sm:flex-row gap-6 items-center sm:items-start">
       <div className="bg-white rounded-2xl p-4 shadow-[0_8px_24px_rgba(6,10,17,0.15)] flex flex-col items-center gap-2">
         <div className="w-64 h-64" dangerouslySetInnerHTML={{ __html: svg }} />
         <span className="text-sm font-semibold" style={{ color: color.fg }}>
@@ -151,18 +138,9 @@ function QrCard() {
   );
 }
 
-function DesignPage() {
+export function Palette() {
   return (
-    <>
-      <PageTitle title="Design profile" />
-      <meta name="robots" content="noindex, nofollow" />
-      <main className="flex flex-col items-center p-8">
-        <h1 className="font-bold text-5xl mt-5 mb-2">Design profile</h1>
-        <p className="text-ink/60 text-center max-w-xl">
-          Colors, type and styles used on kathas.no. Click a swatch to copy it.
-        </p>
-
-        <Section title="Palette">
+    <div className="my-6 text-left">
           <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-5">
             {palette.map((c) => (
               <div key={c.name} className="flex flex-col gap-2">
@@ -175,12 +153,14 @@ function DesignPage() {
               </div>
             ))}
           </div>
-          <p className="text-sm text-ink/60 mt-4">
-            Dark theme is switched off for now. Accents are darkened to pass WCAG AA on the mint background.
-          </p>
-        </Section>
+        
+    </div>
+  );
+}
 
-        <Section title="Fills, glows and overlays">
+export function Fills() {
+  return (
+    <div className="my-6 text-left">
           <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-5">
             {extras.map((c) => (
               <Swatch key={c.value + c.use} color={c.value} label={c.use} />
@@ -191,12 +171,14 @@ function DesignPage() {
             <span className="gradient-text font-bold text-4xl">Ka Thas</span>
             <code className="font-mono text-xs text-ink/60">linear-gradient(100deg, #047857, #b45309) · .gradient-text</code>
           </div>
-        </Section>
+        
+    </div>
+  );
+}
 
-        <Section title="Type">
-          <p className="text-sm text-ink/60 mb-4">
-            DM Sans everywhere (Google Fonts, variable 100 to 900). Noto Sans JP for Japanese photo captions. Monospace for counts and code.
-          </p>
+export function Type() {
+  return (
+    <div className="my-6 text-left">
           <div className="flex flex-col gap-5">
             {type.map((t) => (
               <div key={t.label}>
@@ -213,9 +195,14 @@ function DesignPage() {
             <KaThasTitle className="!mx-0 max-w-xs" />
             <code className="font-mono text-xs text-ink/50">Hand-drawn title image · ka-thas-title.webp</code>
           </div>
-        </Section>
+        
+    </div>
+  );
+}
 
-        <Section title="Components">
+export function Components() {
+  return (
+    <div className="my-6 text-left">
           <div className="flex flex-col gap-6">
             <div className="flex flex-wrap gap-3 items-center">
               <span className="text-[0.62rem] font-bold tracking-[0.04em] uppercase bg-accent-green/18 text-accent-green border border-accent-green/35 rounded py-px px-[5px] leading-[1.4]">New</span>
@@ -239,25 +226,7 @@ function DesignPage() {
               <div className="text-sm text-ink/60 mt-1">Panel (countdown, timeline)</div>
             </div>
           </div>
-        </Section>
-
-        <Section title="Shape and motion">
-          <ul className="text-sm flex flex-col gap-1 pl-5 list-disc">
-            <li>Radius: rounded (badges), rounded-lg (buttons, links), rounded-xl (cards, panels), rounded-full (pills, portrait)</li>
-            <li>Lines: 1px border-ink/10; accent borders at /35 to /40</li>
-            <li>Shadow on hover: 0 8px 24px rgba(0,0,0,0.2); portrait: rgba(6,10,17,0.2) 0 8px 24px</li>
-            <li>Hover: -translate-y-1 on cards; stickers scale 1.12 with a springy cubic-bezier(0.34, 1.56, 0.64, 1)</li>
-            <li>Phones: page glows are dropped, solid mint only</li>
-          </ul>
-        </Section>
-
-        <Section title="Socials QR">
-          <QrCard />
-        </Section>
-      </main>
-      <Footer />
-    </>
+        
+    </div>
   );
 }
-
-export default DesignPage;
