@@ -16,6 +16,7 @@ import "./styles/stickers.css";
 
 // Loaded only when visited, so the gallery doesn't slow down the other pages.
 const PhotosPage = lazy(() => import("./pages/PhotosPage.jsx"));
+const DesignPage = lazy(() => import("./pages/DesignPage.jsx"));
 
 function SiteLayout() {
   return (
@@ -43,6 +44,7 @@ function App() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
           <Route path="/thesis" element={<MasterThesisPage />} />
+          <Route path="/design" element={<Suspense fallback={null}><DesignPage /></Suspense>} />
           <Route
             path="/photos"
             element={
