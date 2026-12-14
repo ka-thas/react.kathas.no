@@ -8,11 +8,11 @@ import { instagramIcon } from "../assets/socialIcons.jsx";
 
 // Mirror of the tokens in src/styles/global.css. Keep in step if those change.
 const palette = [
-  { name: "page-bg", light: "#f1fff8", dark: "#0d1a14", use: "Page background (--page-bg)" },
-  { name: "ink", light: "#000000", dark: "#e4f3ea", use: "Text and lines (text-ink/60, border-ink/10)" },
-  { name: "paper", light: "#ffffff", dark: "#1a2c23", use: "Raised surfaces: bubbles, dropdowns, modals" },
-  { name: "accent-green", light: "#047857", dark: "#4fd1a1", use: "Links, badges, primary accent" },
-  { name: "accent-yellow", light: "#b45309", dark: "#f2b35e", use: "Link hover, secondary accent" },
+  { name: "page-bg", value: "#f1fff8", use: "Page background (--page-bg)" },
+  { name: "ink", value: "#000000", use: "Text and lines (text-ink/60, border-ink/10)" },
+  { name: "paper", value: "#ffffff", use: "Raised surfaces: bubbles, dropdowns, modals" },
+  { name: "accent-green", value: "#047857", use: "Links, badges, primary accent" },
+  { name: "accent-yellow", value: "#b45309", use: "Link hover, secondary accent" },
 ];
 
 const extras = [
@@ -67,10 +67,7 @@ export function Palette() {
             {palette.map((c) => (
               <div key={c.name} className="flex flex-col gap-2">
                 <span className="font-semibold">{c.name}</span>
-                <div className="grid grid-cols-2 gap-2">
-                  <Swatch color={c.light} label="light" />
-                  <Swatch color={c.dark} label="dark" />
-                </div>
+                <Swatch color={c.value} />
                 <span className="text-xs text-ink/60">{c.use}</span>
               </div>
             ))}
