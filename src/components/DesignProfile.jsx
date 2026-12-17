@@ -1,10 +1,8 @@
 // Pieces for the "Design profile" blog post (src/posts/design-profile.mdx):
-// the site's colors, type and component styles.
+// the site's colors and type.
 
 import React, { useState } from "react";
 import KaThasTitle from "./KaThasTitle.jsx";
-import LinktreeLink from "./LinktreeLink";
-import { instagramIcon } from "../assets/socialIcons.jsx";
 
 // Mirror of the tokens in src/styles/global.css. Keep in step if those change.
 const palette = [
@@ -13,18 +11,6 @@ const palette = [
   { name: "paper", value: "#ffffff", use: "Raised surfaces: bubbles, dropdowns, modals" },
   { name: "accent-green", value: "#047857", use: "Links, badges, primary accent" },
   { name: "accent-yellow", value: "#b45309", use: "Link hover, secondary accent" },
-];
-
-const extras = [
-  { value: "rgba(0, 170, 128, 0.12)", use: "Page glow, green (top left)" },
-  { value: "rgba(239, 170, 120, 0.08)", use: "Page glow, peach (top right)" },
-  { value: "rgba(150, 200, 150, 0.1)", use: "Card fill: social links, post cards" },
-  { value: "rgba(150, 200, 150, 0.12)", use: "Panel fill: countdown, timeline" },
-  { value: "rgba(150, 200, 150, 0.2)", use: "Project card fill" },
-  { value: "rgba(30, 61, 43, 0.97)", use: "Tooltip (footer email)" },
-  { value: "rgba(20, 38, 28, 0.92)", use: "Ka captcha panel" },
-  { value: "#14241c", use: "Portrait slot backdrop" },
-  { value: "rgba(0, 255, 128, 0.18)", use: "Success fill (copied)" },
 ];
 
 const type = [
@@ -77,24 +63,6 @@ export function Palette() {
   );
 }
 
-export function Fills() {
-  return (
-    <div className="my-6 text-left">
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-5">
-            {extras.map((c) => (
-              <Swatch key={c.value + c.use} color={c.value} label={c.use} />
-            ))}
-          </div>
-          <div className="mt-6 flex flex-col gap-2">
-            <span className="font-semibold">Gradient text</span>
-            <span className="gradient-text font-bold text-4xl w-fit">Ka Thas</span>
-            <code className="font-mono text-xs text-ink/60">linear-gradient(100deg, #047857, #b45309) · .gradient-text</code>
-          </div>
-        
-    </div>
-  );
-}
-
 export function Type() {
   return (
     <div className="my-6 text-left">
@@ -113,37 +81,6 @@ export function Type() {
           <div className="mt-6">
             <KaThasTitle className="!mx-0 max-w-xs" />
             <code className="font-mono text-xs text-ink/50">Hand-drawn title image · ka-thas-title.webp</code>
-          </div>
-        
-    </div>
-  );
-}
-
-export function Components() {
-  return (
-    <div className="my-6 text-left">
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-wrap gap-3 items-center">
-              <span className="text-[0.62rem] font-bold tracking-[0.04em] uppercase bg-accent-green/18 text-accent-green border border-accent-green/35 rounded py-px px-[5px] leading-[1.4]">New</span>
-              <span className="text-[0.62rem] font-bold tracking-[0.04em] uppercase bg-accent-yellow/18 text-accent-yellow border border-accent-yellow/35 rounded py-px px-[5px] leading-[1.4]">Beta</span>
-              <span className="rounded-full bg-accent-green/15 border border-accent-green/40 px-2.5 py-0.5 text-xs font-bold text-accent-green">Dev</span>
-              <span className="rounded-full bg-black/70 px-2 py-0.5 text-xs font-bold tabular-nums text-white">42</span>
-              <span className="inline-flex items-center gap-2 py-2 px-5 rounded-lg font-mono font-semibold text-[0.95rem] bg-accent-green/15 text-accent-green border border-accent-green/40">🌱 128</span>
-            </div>
-            <code className="font-mono text-xs text-ink/50 -mt-4">Badges (0.62rem, /18 fill, /35 border) · pills · count chip · visitor button</code>
-
-            <LinktreeLink href="#" icon={instagramIcon} text="Social link" />
-            <code className="font-mono text-xs text-ink/50 -mt-4">LinktreeLink · rounded-lg, fill rgba(150,200,150,0.1), border ink/10, lifts 4px on hover</code>
-
-            <div className="max-w-md px-5 py-4 rounded-xl bg-[rgba(150,200,150,0.1)] border border-ink/10">
-              <div className="font-bold text-[1.1rem]">Post card</div>
-              <div className="text-sm text-ink/60">rounded-xl, px-5 py-4</div>
-            </div>
-
-            <div className="max-w-md bg-[rgba(150,200,150,0.12)] border border-ink/10 rounded-xl py-4 px-5 text-center">
-              <div className="text-[1.8rem] font-bold text-accent-green leading-none">27</div>
-              <div className="text-sm text-ink/60 mt-1">Panel (countdown, timeline)</div>
-            </div>
           </div>
         
     </div>
